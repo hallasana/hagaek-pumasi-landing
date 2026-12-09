@@ -252,6 +252,7 @@ export default function ApplyForm() {
   const [submissionId, setSubmissionId] = useState('')
   const started = useRef(false)
   const contactTouched = useRef(false)
+  const submitting = useRef(false) // 신청이 두 번 나가는 것 방지
 
   const onContactFocus = () => {
     if (contactTouched.current) return
@@ -289,6 +290,7 @@ export default function ApplyForm() {
 
   const onSubmit = async (e) => {
     e.preventDefault()
+    if (submitting.current) return
     const er = validate()
     const first = Object.keys(er)[0]
     if (first) {
@@ -298,6 +300,7 @@ export default function ApplyForm() {
       return
     }
     setErrors({})
+    submitting.current = true
     setStatus('sending')
 
     const id = newId()
@@ -325,6 +328,7 @@ export default function ApplyForm() {
       setSubmissionId(id)
       setStatus('done')
     } catch {
+      submitting.current = false
       setStatus('error')
       track('form_error', { error_field: 'send_failed' })
     }
