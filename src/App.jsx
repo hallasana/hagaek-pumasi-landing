@@ -24,7 +24,7 @@ export default function App() {
           />
         </div>
         <div className="hero-body">
-          <p className="badge">1기 모집 중 · 수도권</p>
+          <p className="badge">2027년 예식 예정자 · 1기 모집</p>
           <h1>
             하객 걱정,
             <br />
